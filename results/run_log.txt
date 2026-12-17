@@ -1,0 +1,26 @@
+CEAS_08.csv: 39154 rows, 32686 after removing duplicates
+SpamAssasin.csv: 5809 rows, 5755 after removing duplicates
+messages: 32686  train: 26148  test: 6538
+5-fold CV F1 (LogReg, train): 0.9934 +/- 0.0007
+fusion weight w (text): 0.65
+
+[test]
+model                   acc   prec    rec     F1    TP    FP    FN    TN
+Text: Naive Bayes     0.990  0.998  0.982  0.990  3061     7    57  3413
+Text: LogReg          0.995  0.996  0.994  0.995  3098    11    20  3409
+URL: Random Forest    0.825  0.733  0.994  0.844  3100  1127    18  2293
+Hybrid (fusion)       0.995  0.997  0.993  0.995  3097    10    21  3410
+
+[test_with_url_only]
+model                   acc   prec    rec     F1    TP    FP    FN    TN
+Text: Naive Bayes     0.994  0.999  0.987  0.993  2016     2    26  2339
+Text: LogReg          0.999  0.998  0.999  0.999  2040     4     2  2337
+URL: Random Forest    0.985  0.977  0.991  0.984  2024    48    18  2293
+Hybrid (fusion)       0.999  0.999  0.999  0.999  2039     3     3  2338
+
+[external]
+model                   acc   prec    rec     F1    TP    FP    FN    TN
+Text: Naive Bayes     0.753  0.922  0.169  0.286   284    24  1396  4051
+Text: LogReg          0.737  0.591  0.318  0.414   535   370  1145  3705
+URL: Random Forest    0.741  0.570  0.454  0.505   763   576   917  3499
+Hybrid (fusion)       0.759  0.812  0.227  0.355   381    88  1299  3987
